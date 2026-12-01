@@ -856,3 +856,75 @@ body.theme-dark .row-icon{background:#1d3a53;color:#82c6ff}
  .offer-top>div{flex:1 1 0;min-width:150px}
  .offer-top .demo,body.lang-en .offer-top .demo{margin:0!important;margin-inline-start:58px!important}
 }
+
+
+/* ===== Responsive/usability fixes (compatibility review) — appended only, no existing rule changed ===== */
+
+/* 1) Chat launcher & widget: sit above the fixed bottom nav on every screen size */
+@media (min-width: 761px) {
+  .chat-launcher { bottom: calc(100px + env(safe-area-inset-bottom)) !important; }
+  .chat-widget { bottom: calc(160px + env(safe-area-inset-bottom)) !important; max-height: calc(100vh - 190px); }
+}
+@media (max-width: 760px) {
+  .chat-launcher { bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+  .chat-widget { bottom: calc(146px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* 2) Stepper: let a long step label grow instead of overflowing its pill on phones */
+@media (max-width: 620px) {
+  .stepper span { height: auto; min-height: 45px; line-height: 1.25; padding: 3px 1px; }
+}
+
+/* 3) Wide tables: visible edge shadows while there is more content to scroll */
+.table-scroll {
+  background:
+    linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) left center / 40px 100% no-repeat local,
+    linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right center / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(20,62,96,.22), rgba(20,62,96,0)) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(20,62,96,.22), rgba(20,62,96,0)) right center / 12px 100% no-repeat scroll;
+}
+body.theme-dark .table-scroll {
+  background:
+    linear-gradient(to right, #172a3b 30%, rgba(23,42,59,0)) left center / 40px 100% no-repeat local,
+    linear-gradient(to left, #172a3b 30%, rgba(23,42,59,0)) right center / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.5), rgba(0,0,0,0)) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.5), rgba(0,0,0,0)) right center / 12px 100% no-repeat scroll;
+}
+
+/* 4) Quotation risk table on phones: slightly larger, easier to read */
+@media (max-width: 760px) {
+  .quote-table { font-size: 12px; }
+  .quote-table th, .quote-table td { padding: 8px 5px; }
+}
+
+/* 5) Bottom-nav labels: same minimum size as the rest of the UI */
+@media (max-width: 760px) {
+  .mobile-nav button small { font-size: 11px; }
+}
+
+/* 6) Touch targets */
+@media (pointer: coarse), (max-width: 900px) {
+  main .link, main button.link { min-height: 40px; display: inline-flex; align-items: center; padding-inline: 6px; }
+  .data-toolbar select { min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .menu-toggle { width: 44px; height: 44px; flex-basis: 44px; }
+}
+
+/* (table keeps its exact colors: the scroller now supplies the same base color) */
+.table-scroll { background-color: #fff; }
+.table-scroll .weather-table { background: transparent; }
+body.theme-dark .table-scroll { background-color: #172a3b; }
+body.theme-dark .table-scroll .weather-table { background: transparent; }
+
+/* ===== Round 2: chat launcher vs. content, localized file picker ===== */
+.chat-launcher { transition: opacity .2s ease, transform .2s ease; }
+.chat-launcher.is-scrolling { opacity: 0; transform: translateY(10px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .chat-launcher { transition: none; } }
+
+/* File picker: native input stays fully functional (invisible, on top); label text is page-language */
+.file-pick { position: relative; display: grid; gap: 7px; }
+.file-pick-text { box-sizing: border-box; height: 44px; display: flex; align-items: center; border: 1px solid #d4e4f3; border-radius: 10px; padding: 0 12px; background: #fbfdff; color: var(--navy); font-size: 12px; font-weight: 600; }
+.file-pick input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.file-pick:focus-within .file-pick-text { outline: 2px solid #0874d9; outline-offset: 2px; }
+body.theme-dark .file-pick-text { background: #142535; border-color: #30495d; color: #eaf4fb; }
